@@ -34,9 +34,9 @@ class AnsibleVars:
 
     def __init__(
         self,
-        hosts_file: os.PathLike,
-        host_vars_dir: os.PathLike = Path("host_vars"),
-        group_vars_dir: os.PathLike = Path("group_vars"),
+        hosts_file: str | os.PathLike[str],
+        host_vars_dir: str | os.PathLike[str] = Path("host_vars"),
+        group_vars_dir: str | os.PathLike[str] = Path("group_vars"),
     ) -> None:
         """Initialize the AnsibleVars instance with the inventory file."""
         self.hosts_file = Path(hosts_file)

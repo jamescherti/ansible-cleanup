@@ -38,7 +38,7 @@ class InvalidFileFormat(Exception):
 class AnsibleData:
     """Represents the loaded Ansible YAML data."""
 
-    def __init__(self, file_name: os.PathLike) -> None:
+    def __init__(self, file_name: str | os.PathLike[str]) -> None:
         """Initialize the AnsibleData instance with a file."""
         self.file_name = Path(file_name)
         self._data_loader = DataLoader()
@@ -50,8 +50,8 @@ class FindImports:
 
     def __init__(
         self,
-        file_name: os.PathLike,
-        base_dir: os.PathLike,
+        file_name: str | os.PathLike[str],
+        base_dir: str | os.PathLike[str],
         recursive: bool = True,
         ignore_files: set[Path] | None = None,
     ) -> None:
@@ -180,7 +180,7 @@ class FindImports:
         # Ansible's internal subclassed wrappers like _AnsibleTaggedStr
         return isinstance(data, (type(None), bool, int, float, str, bytes))
 
-    def _add_import(self, category: str, file_name: str | os.PathLike) -> None:
+    def _add_import(self, category: str, file_name: str | os.PathLike[str]) -> None:
         if category == "roles":
             self.roles.add(str(file_name))
         else:
@@ -205,11 +205,13 @@ class FindImports:
             )
             raise InvalidFileFormat(err_str)
 
-    def _parse_ansible_sequence(self, data: AnsibleSequence | list) -> None:
+    def _parse_ansible_sequence(self, data: AnsibleSequence | list[Any]) -> None:
         for item in data:
             self._find_imports_recursive(item)
 
-    def _parse_ansible_mapping(self, data: AnsibleMapping | dict) -> tuple[Any, bool]:
+    def _parse_ansible_mapping(
+        self, data: AnsibleMapping | dict[Any, Any]
+    ) -> tuple[Any, bool]:
         error_data = data
         error = False
         for ansible_func, sub_data in data.items():
@@ -240,7 +242,7 @@ class FindImports:
     def _parse_ansible_func(
         self,
         ansible_func: str,
-        data: AnsibleMapping | AnsibleSequence | dict | list,
+        data: Any,
     ) -> bool:
         """Parse an Ansible function/module."""
         category = self._ansible_func_to_category(ansible_func)
@@ -251,7 +253,8 @@ class FindImports:
         return False
 
     def _parse_playbook_roles(
-        self, data: AnsibleMapping | AnsibleSequence | dict | list
+        self,
+        data: AnsibleMapping | AnsibleSequence | dict[Any, Any] | list[Any],
     ) -> None:
         """Parse the roles of a Playbook.
 

@@ -30,22 +30,22 @@ HOSTS_FILE = DATA_PATH.joinpath("hosts")
 
 
 @pytest.fixture
-def ansible_vars():
+def ansible_vars() -> AnsibleVars:
     """Return an AnsibleVars instance for the test hosts file."""
     return AnsibleVars(HOSTS_FILE)
 
 
-def test_ansible_vars(ansible_vars: AnsibleVars):
+def test_ansible_vars(ansible_vars: AnsibleVars) -> None:
     """Test that the hosts are parsed correctly."""
     assert ansible_vars.get_hosts() == {"host1", "host2", "host3"}
 
 
-def test_ansible_groups(ansible_vars: AnsibleVars):
+def test_ansible_groups(ansible_vars: AnsibleVars) -> None:
     """Test that the groups are parsed correctly."""
     assert ansible_vars.get_groups() == {"all", "ungrouped", "group1", "group2"}
 
 
-def test_unused_host_vars(ansible_vars: AnsibleVars):
+def test_unused_host_vars(ansible_vars: AnsibleVars) -> None:
     """Test that unused host variables are found."""
     assert ansible_vars.find_unused_host_vars() == {
         DATA_PATH.joinpath("host_vars", "host4.yml"),
@@ -53,7 +53,7 @@ def test_unused_host_vars(ansible_vars: AnsibleVars):
     }
 
 
-def test_unused_group_vars(ansible_vars: AnsibleVars):
+def test_unused_group_vars(ansible_vars: AnsibleVars) -> None:
     """Test that unused group variables are found."""
     assert ansible_vars.find_unused_group_vars() == {
         DATA_PATH.joinpath("group_vars", "group3.yaml"),

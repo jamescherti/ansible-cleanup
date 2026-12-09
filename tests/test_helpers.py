@@ -32,14 +32,14 @@ from ansible_cleanup.helpers import (
 DATA_PATH = Path().joinpath("tests", "data", "helpers")
 
 
-def test_ansible_config():
+def test_ansible_config() -> None:
     """Test that AnsibleConfig parses the test ansible.cfg."""
     ansible_config = AnsibleConfig(DATA_PATH.joinpath("ansible.cfg"))
     assert ansible_config.get("defaults", "host_vars") == "new_host_var"
     assert ansible_config.get("defaults", "group_vars") == "new_group_var"
 
 
-def test_existing_file_with_ext():
+def test_existing_file_with_ext() -> None:
     """Test that existing_file_with_ext finds the matching file."""
     base_path = DATA_PATH.joinpath("group_vars", "group4")
     assert (
@@ -51,14 +51,14 @@ def test_existing_file_with_ext():
     )
 
 
-def test_existing_file_with_ext_not_found():
+def test_existing_file_with_ext_not_found() -> None:
     """Test that existing_file_with_ext raises when no file matches."""
     base_path = DATA_PATH.joinpath("group_vars", "group200")
     with pytest.raises(FileNotFoundError):
         existing_file_with_ext(base_path, [".bmp", ".yml", ".yaml"])
 
 
-def test_find_yaml_files():
+def test_find_yaml_files() -> None:
     """Test that find_yaml_files returns the set of YAML files."""
     assert find_yaml_files(DATA_PATH) == set(DATA_PATH.glob("**/*")) - {
         DATA_PATH.joinpath("group_vars"),

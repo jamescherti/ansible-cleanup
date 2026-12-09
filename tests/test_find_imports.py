@@ -31,13 +31,13 @@ PLAYBOOK_DIR = PLAYBOOK_PATH.parent.absolute()
 
 
 @pytest.fixture
-def playbook_roles():
+def playbook_roles() -> set[str]:
     """Return the set of roles in the test playbook."""
     return {"role1", "role2", "role3", "role4", "role5", "role6"}
 
 
 @pytest.fixture
-def playbook_imports() -> dict:
+def playbook_imports() -> dict[Path, dict[str, set[str | Path]]]:
     """Return the expected imports for the test playbook."""
     return {
         PLAYBOOK_PATH: {
@@ -57,7 +57,7 @@ def playbook_imports() -> dict:
 
 
 @pytest.fixture
-def find_imports():
+def find_imports() -> FindImports:
     """Return a FindImports instance for the test playbook (non-recursive)."""
     cleanup_playbook = FindImports(
         file_name=PLAYBOOK_PATH, base_dir=PLAYBOOK_PATH.parent, recursive=False
@@ -67,7 +67,7 @@ def find_imports():
 
 
 @pytest.fixture
-def find_imports_recursive():
+def find_imports_recursive() -> FindImports:
     """Return a FindImports instance for the test playbook (recursive)."""
     cleanup_playbook = FindImports(
         file_name=PLAYBOOK_PATH, base_dir=PLAYBOOK_PATH.parent, recursive=True
@@ -77,17 +77,19 @@ def find_imports_recursive():
 
 
 @pytest.fixture
-def playbook_categories(playbook_imports):
+def playbook_categories(
+    playbook_imports: dict[Path, dict[str, set[str | Path]]],
+) -> dict[str, set[str | Path]]:
     """Return the import categories for the test playbook."""
     return playbook_imports[PLAYBOOK_PATH]
 
 
-def test_parse_playbook_host_name(find_imports: FindImports):
+def test_parse_playbook_host_name(find_imports: FindImports) -> None:
     """Test that the playbook host name is parsed correctly."""
     assert find_imports.ansible_data.data[0]["hosts"] == "the_host"
 
 
-def test_merge(find_imports: FindImports):
+def test_merge(find_imports: FindImports) -> None:
     """Test that merging two FindImports instances works."""
     new_find_imports = FindImports(
         file_name=PLAYBOOK_PATH, base_dir=PLAYBOOK_PATH.parent, recursive=False
@@ -99,7 +101,10 @@ def test_merge(find_imports: FindImports):
     assert new_find_imports.failed == find_imports.failed
 
 
-def test_get_all_files(find_imports: FindImports, playbook_categories):
+def test_get_all_files(
+    find_imports: FindImports,
+    playbook_categories: dict[str, set[str | Path]],
+) -> None:
     """Test that all imported files are returned."""
     assert find_imports.get_all_files() == (
         playbook_categories["vars"]
@@ -110,8 +115,10 @@ def test_get_all_files(find_imports: FindImports, playbook_categories):
 
 
 def test_parse_playbook_import(
-    find_imports: FindImports, playbook_imports, playbook_roles
-):
+    find_imports: FindImports,
+    playbook_imports: dict[Path, dict[str, set[str | Path]]],
+    playbook_roles: set[str],
+) -> None:
     """Test that playbook imports are parsed correctly."""
     assert find_imports.ansible_data.data[0]["hosts"] == "the_host"
     assert find_imports.roles == playbook_roles
@@ -119,8 +126,10 @@ def test_parse_playbook_import(
 
 
 def test_parse_playbook_import_recursive(
-    find_imports_recursive, playbook_categories, playbook_roles
-):
+    find_imports_recursive: FindImports,
+    playbook_categories: dict[str, set[str | Path]],
+    playbook_roles: set[str],
+) -> None:
     """Test that recursive playbook imports are parsed correctly."""
     assert find_imports_recursive.roles == playbook_roles
     assert find_imports_recursive.failed == set()

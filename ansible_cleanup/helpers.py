@@ -29,7 +29,7 @@ from pathlib import Path
 class AnsibleConfig:
     """Parse and read an 'ansible.cfg' file."""
 
-    def __init__(self, file_name: os.PathLike):
+    def __init__(self, file_name: str | os.PathLike[str]) -> None:
         """Parse 'ansible.cfg'."""
         self.file_name = file_name
         self.config_parser = configparser.ConfigParser()
@@ -41,7 +41,7 @@ class AnsibleConfig:
 
 
 def existing_file_with_ext(
-    base_path: os.PathLike, list_extensions: Iterable[str]
+    base_path: str | os.PathLike[str], list_extensions: Iterable[str]
 ) -> Path:
     """Return a path of an existing file that ends with one of the extensions provided.
 
@@ -60,7 +60,7 @@ def existing_file_with_ext(
     )
 
 
-def find_yaml_files(path: os.PathLike) -> set[Path]:
+def find_yaml_files(path: str | os.PathLike[str]) -> set[Path]:
     """Return the set of YAML files under a path."""
     result = set()
     for file_name in Path(path).glob("**/*"):
