@@ -20,13 +20,16 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from ansible.inventory.manager import InventoryManager
 from ansible.parsing.dataloader import DataLoader
 
 from .helpers import find_yaml_files
+
+if TYPE_CHECKING:
+    import os
 
 
 class AnsibleVars:

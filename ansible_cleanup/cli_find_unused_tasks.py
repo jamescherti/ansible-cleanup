@@ -42,7 +42,7 @@ def find_all_yaml_files() -> set[Path]:
         ):
             continue
 
-        if basename.endswith(".yaml") or basename.endswith(".yml"):
+        if basename.endswith((".yaml", ".yml")):
             all_yaml_files.add(file_path)
 
     return all_yaml_files

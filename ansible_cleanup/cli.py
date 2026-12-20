@@ -21,10 +21,13 @@
 from __future__ import annotations
 
 import argparse
-import collections.abc
+from typing import TYPE_CHECKING
 
 from ansible_cleanup.cli_find_unused_tasks import command_line_interface as imports_cli
 from ansible_cleanup.cli_find_unused_vars import command_line_interface as vars_cli
+
+if TYPE_CHECKING:
+    import collections.abc
 
 
 def main(argv: collections.abc.Sequence[str] | None = None) -> int:

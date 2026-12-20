@@ -21,9 +21,12 @@
 from __future__ import annotations
 
 import configparser
-import os
-from collections.abc import Iterable
 from pathlib import Path
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    import os
+    from collections.abc import Iterable
 
 
 class AnsibleConfig:
@@ -65,7 +68,7 @@ def find_yaml_files(path: str | os.PathLike[str]) -> set[Path]:
     result = set()
     for file_name in Path(path).glob("**/*"):
         basename = file_name.name.lower()
-        if basename.endswith(".yaml") or basename.endswith(".yml"):
+        if basename.endswith((".yaml", ".yml")):
             result.add(file_name)
 
     return result

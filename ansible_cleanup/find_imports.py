@@ -20,15 +20,17 @@
 
 from __future__ import annotations
 
-import os
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import ansible
 from ansible.parsing.dataloader import DataLoader
 
 # pylint: disable=no-name-in-module
 from ansible.parsing.yaml.objects import AnsibleMapping, AnsibleSequence
+
+if TYPE_CHECKING:
+    import os
 
 
 class InvalidFileFormat(Exception):
@@ -95,7 +97,7 @@ class FindImports:
         except KeyError:
             self.imports[self.file_name] = {}
 
-        for _, category in self._needles.items():
+        for category in self._needles.values():
             if category == "roles":
                 continue
 
@@ -144,7 +146,7 @@ class FindImports:
         result: set[Path] = set()
         for file_name, categories in self.imports.items():
             result.add(Path(file_name))
-            for _, files in categories.items():
+            for files in categories.values():
                 for item in files:
                     result.add(Path(item))
         return result
