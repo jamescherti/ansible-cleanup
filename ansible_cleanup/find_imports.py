@@ -23,11 +23,14 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-import ansible
-from ansible.parsing.dataloader import DataLoader
+import ansible  # type: ignore[import-untyped]
+from ansible.parsing.dataloader import DataLoader  # type: ignore[import-untyped]
 
 # pylint: disable=no-name-in-module
-from ansible.parsing.yaml.objects import AnsibleMapping, AnsibleSequence
+from ansible.parsing.yaml.objects import (  # type: ignore[import-untyped]
+    AnsibleMapping,
+    AnsibleSequence,
+)
 
 if TYPE_CHECKING:
     import os

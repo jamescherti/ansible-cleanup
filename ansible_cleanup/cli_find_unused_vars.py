@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from ansible import constants
+from ansible import constants  # type: ignore[import-untyped]
 
 from .ansible_vars import AnsibleVars
 

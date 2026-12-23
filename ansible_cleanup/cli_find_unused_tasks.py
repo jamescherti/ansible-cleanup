@@ -23,7 +23,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import ansible
+import ansible  # type: ignore[import-untyped]
 
 from .find_imports import FindImports
 
