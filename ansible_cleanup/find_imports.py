@@ -33,7 +33,7 @@ if TYPE_CHECKING:
     import os
 
 
-class InvalidFileFormat(Exception):
+class InvalidFileFormatError(Exception):
     """The file format is not valid."""
 
 
@@ -54,7 +54,7 @@ class FindImports:
         self,
         file_name: str | os.PathLike[str],
         base_dir: str | os.PathLike[str],
-        recursive: bool = True,
+        recursive: bool = True,  # noqa: FBT001, FBT002 (public API, keyword-friendly)
         ignore_files: set[Path] | None = None,
     ) -> None:
         """Initialize FindImports with the target file and base directory."""
@@ -177,7 +177,7 @@ class FindImports:
                 return generic_name
         return ""
 
-    def _is_supported_ansible_type(self, data: Any) -> bool:
+    def _is_supported_ansible_type(self, data: Any) -> bool:  # noqa: ANN401
         # Using isinstance instead of exact type() matching catches
         # Ansible's internal subclassed wrappers like _AnsibleTaggedStr
         return isinstance(data, (type(None), bool, int, float, str, bytes))
@@ -189,7 +189,7 @@ class FindImports:
             file_name = self.base_dir.joinpath(file_name)
             self.imports[self.file_name][category].add(file_name)
 
-    def _find_imports_recursive(self, data: Any) -> None:
+    def _find_imports_recursive(self, data: Any) -> None:  # noqa: ANN401
         error = False
         error_data = None
         if isinstance(data, (AnsibleSequence, list)):
@@ -205,7 +205,7 @@ class FindImports:
                 f"Invalid data in {self.ansible_data.file_name}: "
                 f"{type(error_data)}: {error_data}"
             )
-            raise InvalidFileFormat(err_str)
+            raise InvalidFileFormatError(err_str)
 
     def _parse_ansible_sequence(self, data: AnsibleSequence | list[Any]) -> None:
         for item in data:
@@ -244,7 +244,7 @@ class FindImports:
     def _parse_ansible_func(
         self,
         ansible_func: str,
-        data: Any,
+        data: Any,  # noqa: ANN401
     ) -> bool:
         """Parse an Ansible function/module."""
         category = self._ansible_func_to_category(ansible_func)
